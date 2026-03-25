@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdCraft Studio | AI-Powered Ad Generator</title>
+    <meta name="description" content="Create professional ad creatives for your stationery products in seconds using AdCraft's AI-powered imagery generator.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="https://www.google.com/favicon.ico">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text">AdCraft <span>Studio</span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features" class="active">Features</a></li>
+                    <li><a href="#about">About AI</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1 class="hero-title">Elevate Your Products with AI Creative</h1>
+            <p class="hero-subtitle">Upload your stationery products and generate professional, context-rich advertisements in seconds. Faithfully preserved, beautifully contextualized.</p>
+        </section>
+
+        <section class="generator-card">
+            <div class="card-glass shadow-large">
+                <div class="generator-grid">
+                    <!-- Left Column: Upload & Preview -->
+                    <div class="upload-column">
+                        <div class="upload-zone" id="dropZone">
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <div class="upload-placeholder" id="placeholder">
+                                <div class="upload-icon">
+                                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7 16V18C7 19.1046 7.89543 20 9 20H15C16.1046 20 17 19.1046 17 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 4C10.8954 4 10 4.89543 10 6C10 7.10457 10.8954 8 12 8C13.1046 8 14 7.10457 14 6C14 4.89543 13.1046 4 12 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <p class="primary-text">Drag and drop your product image</p>
+                                <p class="secondary-text">PNG, JPG, WEBP (Max 10MB)</p>
+                                <button class="btn btn-outline" onclick="document.getElementById('fileInput').click()">Select File</button>
+                            </div>
+                            <div class="preview-container hidden" id="previewContainer">
+                                <img id="imagePreview" src="" alt="Product Preview">
+                                <button class="btn btn-small btn-remove" id="removeBtn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Settings -->
+                    <div class="settings-column">
+                        <div class="input-group">
+                            <label for="adStyle">Ad Style Preset</label>
+                            <div class="style-grid">
+                                <button class="style-btn active" data-style="Clean & Minimal">
+                                    <span class="style-thumb mini"></span>
+                                    <span>Clean & Minimal</span>
+                                </button>
+                                <button class="style-btn" data-style="Bold & Vibrant">
+                                    <span class="style-thumb vibrant"></span>
+                                    <span>Bold & Vibrant</span>
+                                </button>
+                                <button class="style-btn" data-style="Warm & Lifestyle">
+                                    <span class="style-thumb lifestyle"></span>
+                                    <span>Warm & Lifestyle</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="aspectRatio">Aspect Ratio</label>
+                            <select id="aspectRatio" class="form-control">
+                                <option value="1:1">Square (1:1)</option>
+                                <option value="16:9">Landscape (16:9)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="customPrompt">Theme/Context (Optional)</label>
+                            <textarea id="customPrompt" class="form-control" placeholder="e.g., 'back to school', 'luxury gift setting', 'modern office desk'"></textarea>
+                        </div>
+
+                        <button class="btn btn-primary btn-large btn-block" id="generateBtn" disabled>
+                            <span>Generate Advertisement</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Section -->
+        <section class="showcase-section">
+            <h2 class="showcase-title">Inspired by AdCraft</h2>
+            <div class="showcase-grid">
+                <div class="showcase-item">
+                    <img src="{{ url_for('static', filename='results/sample_clean.png') }}" alt="Clean & Minimal Sample">
+                    <div class="showcase-info">
+                        <h3>Clean & Minimal</h3>
+                        <p>Focus on product clarity and elegant spacing.</p>
+                    </div>
+                </div>
+                <div class="showcase-item">
+                    <img src="{{ url_for('static', filename='results/sample_vibrant.png') }}" alt="Bold & Vibrant Sample">
+                    <div class="showcase-info">
+                        <h3>Bold & Vibrant</h3>
+                        <p>High energy, contrasting colors for maximum impact.</p>
+                    </div>
+                </div>
+                <div class="showcase-item">
+                    <img src="{{ url_for('static', filename='results/sample_lifestyle.png') }}" alt="Warm & Lifestyle Sample">
+                    <div class="showcase-info">
+                        <h3>Warm & Lifestyle</h3>
+                        <p>Create emotional connections with real-world context.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="section-header">
+                <h2 class="section-title">Your Generated Ad</h2>
+                <div class="actions">
+                    <button class="btn btn-outline" id="regenerateBtn">Regenerate</button>
+                    <a id="downloadBtn" class="btn btn-primary" download="adcraft_advertisement.png">Download Ad</a>
+                </div>
+            </div>
+            <div class="result-display-card">
+                <div id="loadingOverlay" class="loading-overlay hidden">
+                    <div class="loader-content">
+                        <div class="ai-orb"></div>
+                        <p>AI is analyzing product...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-image-box">
+                    <img id="resultImage" src="" alt="Generated Advertisement">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2026 AdCraft Studio. All rights reserved. Powered by Vertex AI.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
