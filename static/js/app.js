@@ -19,6 +19,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadBtn = document.getElementById('downloadBtn');
     const regenerateBtn = document.getElementById('regenerateBtn');
 
+    // Tab Switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.dataset.tab;
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.add('hidden'));
+            
+            btn.classList.add('active');
+            document.getElementById(tabId + 'Tab').classList.remove('hidden');
+            
+            // Hide results when switching to batch
+            if (tabId === 'batch') resultsSection.classList.add('hidden');
+        });
+    });
+
     let currentFile = null;
     let uploadedFilename = null;
     let selectedStyle = 'Clean & Minimal';
@@ -150,6 +168,52 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Error generating ad.');
             loadingOverlay.classList.add('hidden');
             console.error(error);
+        }
+    });
+
+    // Batch Logic
+    const startBatchBtn = document.getElementById('startBatchBtn');
+    const batchFolderPath = document.getElementById('batchFolderPath');
+    const batchStatus = document.getElementById('batchStatus');
+    const batchMessage = document.getElementById('batchMessage');
+    const batchDetailedStatus = document.getElementById('batchDetailedStatus');
+
+    startBatchBtn.addEventListener('click', async () => {
+        const folder = batchFolderPath.value.trim();
+        const batchStyle = document.getElementById('batchStyle').value;
+        if (!folder) {
+            alert('Please provide a folder path');
+            return;
+        }
+
+        startBatchBtn.disabled = true;
+        batchStatus.classList.remove('hidden');
+        batchMessage.innerText = 'Submitting batch job...';
+        
+        try {
+            const response = await fetch('/batch_generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    folder_path: folder,
+                    style: batchStyle
+                })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                batchMessage.innerText = 'Batch Job Submitted!';
+                batchDetailedStatus.innerText = `Job ID: ${data.job_id}. You can find results in GCS bucket: ${data.job_name.split('/')[3]}/batch_jobs/${data.job_id}/results`;
+                alert('Batch job started. This will run in the background. Check GCS for results.');
+            } else {
+                batchMessage.innerText = 'Error submitting job';
+                batchDetailedStatus.innerText = data.error;
+                startBatchBtn.disabled = false;
+            }
+        } catch (error) {
+            batchMessage.innerText = 'Network error';
+            batchDetailedStatus.innerText = error.message;
+            startBatchBtn.disabled = false;
         }
     });
 

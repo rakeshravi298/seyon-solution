@@ -12,6 +12,8 @@ from google.genai.types import GenerateContentConfig, Part
 # Load environment variables
 load_dotenv()
 
+import batch_pipeline
+
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['RESULT_FOLDER'] = 'static/results'
@@ -145,6 +147,44 @@ def generate_ad():
             'ai_prompt': professional_prompt,
             'brief': brief,
             'model': MODEL_ID
+        })
+
+    except Exception as e:
+        import traceback
+        print(traceback.format_exc())
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/batch_generate', methods=['POST'])
+def batch_generate():
+    data = request.json
+    folder_path = data.get('folder_path')
+    style = data.get('style', 'Clean & Minimal')
+    
+    if not folder_path:
+        return jsonify({'error': 'No folder path provided'}), 400
+    
+    if not os.path.exists(folder_path):
+        return jsonify({'error': 'Folder path does not exist on the server'}), 400
+
+    try:
+        # 1. Ensure bucket exists
+        bucket_name = os.environ.get('STAGING_BUCKET', f"{os.environ.get('GOOGLE_CLOUD_PROJECT')}-batch-staging")
+        batch_pipeline.ensure_bucket_exists(bucket_name)
+        
+        # 2. Prepare and Upload
+        input_uri, job_id = batch_pipeline.prepare_batch_input(folder_path, bucket_name, style)
+        
+        if not input_uri:
+            return jsonify({'error': 'No valid images found in the folder.'}), 400
+            
+        # 3. Start Job
+        job_name = batch_pipeline.run_batch_job(input_uri, bucket_name, job_id)
+        
+        return jsonify({
+            'success': True,
+            'job_id': job_id,
+            'job_name': job_name,
+            'message': 'Batch job submitted successfully. Processing may take some time.'
         })
 
     except Exception as e:

@@ -487,6 +487,150 @@ footer {
 /* Utilities */
 .hidden { display: none !important; }
 
+/* Batch Mode Styles */
+.batch-section {
+    padding-bottom: 6rem;
+}
+
+.border-accent {
+    border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+.batch-header {
+    margin-bottom: 2rem;
+}
+
+.batch-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--accent-color);
+    border-radius: 2rem;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.batch-controls {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.batch-controls .input-group {
+    flex-grow: 1;
+}
+
+.batch-status-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.status-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.pulse {
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.4); opacity: 1; }
+}
+
+.status-text p {
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+@media (max-width: 768px) {
+    .batch-controls { flex-direction: column; align-items: stretch; }
+}
+
+/* Tab System */
+.feature-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0 3rem;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 25px -10px rgba(59, 130, 246, 0.5);
+}
+
+.tab-content {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Batch Production Engine */
+.batch-grid {
+    margin-top: 1rem;
+}
+
+.batch-controls-large {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.batch-settings-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.help-text {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .batch-settings-row { flex-direction: column; align-items: stretch; }
+    .feature-tabs { flex-direction: column; padding: 0 2rem; }
+}
+
 @media (max-width: 1024px) {
     .generator-grid { grid-template-columns: 1fr; }
     .hero-title { font-size: 3rem; }
